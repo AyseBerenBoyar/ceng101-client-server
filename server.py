@@ -6,5 +6,8 @@ print("Sunucu bekleniyor...")
 client, address = server.accept()
 message = client.recv(1024).decode('utf-8')
 print("Gelen mesaj:", message)
+sayilar = [int(x)for x in message.split()]
+toplam = sum(sayilar)
+print("toplam:", toplam)
 client.close()
 server.close()
